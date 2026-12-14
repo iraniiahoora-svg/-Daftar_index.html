@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6f5b48">
+<title>دفتر فروش روزانه</title>
+<style>
+:root{--cover:#6f5b48;--paper:#f6f6f4;--ink:#2f2f2f;--line:#b9b9b4;--dot:#d3d3ce;--head:#ececea;--profit:#1f6b3a}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--cover) repeating-linear-gradient(45deg,#00000010 0 3px,transparent 3px 6px);font-family:Tahoma,"Vazirmatn","Noto Naskh Arabic",sans-serif;color:var(--ink);
+display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);overflow:hidden}
+.book{flex:1;min-height:0;padding:8px 8px 4px;perspective:1600px}
+.sheet{height:100%;background:var(--paper);border-radius:6px 14px 14px 6px;padding:8px;display:flex;flex-direction:column;
+box-shadow:inset 14px 0 18px -14px #0004,0 2px 10px #0006;animation:none}
+.frame{flex:1;min-height:0;border:2px solid #666;border-radius:18px;padding:6px 6px 8px;display:flex;flex-direction:column}
+h1{text-align:center;font-size:22px;font-weight:700;letter-spacing:0}
+.meta{display:flex;justify-content:space-between;font-size:13px;padding:4px 10px 6px}
+.meta b{font-weight:700}
+.tw{flex:1;min-height:0;border:2px solid #666;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+table{width:100%;height:100%;border-collapse:collapse;table-layout:fixed}
+th{background:var(--head);font-size:13px;font-weight:700;padding:6px 2px;border-bottom:2px solid #666;height:36px}
+th,td{border-left:1px solid var(--line)}
+th:last-child,td:last-child{border-left:0}
+td{border-bottom:1px dotted var(--dot);padding:0;height:calc((100% - 36px - 34px)/var(--rows))}
+td.n{text-align:center;font-size:12px;color:#777;background:#00000005}
+input{width:100%;height:100%;border:0;background:transparent;font:inherit;font-size:14px;padding:0 4px;color:var(--ink);outline:0;text-align:center;min-width:0}
+input.d{text-align:right;padding:0 6px}
+input.p{color:var(--profit)}
+input:focus{background:#fff8d9}
+tfoot td{background:var(--head);border-top:2px solid #666;height:34px;text-align:center;font-weight:700;font-size:13px;border-bottom:0}
+tfoot td.l{font-size:12px}
+.nav{display:flex;gap:8px;padding:6px 10px 8px;align-items:center}
+.nav{gap:6px!important}.nav button{flex:1;height:44px;font-size:14px;padding:0 2px;border:0;border-radius:10px;background:#f6f6f4;color:var(--ink);font:inherit;font-size:15px;font-weight:700;box-shadow:0 2px 4px #0005}
+.nav button:active{transform:translateY(1px)}
+.nav .t{flex:1.3;background:#e2d6c2}
+.nav button:focus-visible,input:focus-visible{outline:2px solid #1a56c4;outline-offset:-2px}
+.sheet.o-n{transform-origin:right center;animation:fo .24s ease-in forwards}
+.sheet.o-p{transform-origin:left center;animation:fo2 .24s ease-in forwards}
+.sheet.i-n{transform-origin:left center;animation:fi .26s ease-out}
+.sheet.i-p{transform-origin:right center;animation:fi2 .26s ease-out}
+@keyframes fo{to{transform:rotateY(80deg);opacity:.3}}
+@keyframes fo2{to{transform:rotateY(-80deg);opacity:.3}}
+@keyframes fi{from{transform:rotateY(-80deg);opacity:.3}}
+@keyframes fi2{from{transform:rotateY(80deg);opacity:.3}}
+@media (prefers-reduced-motion:reduce){.sheet{animation:none!important}}
+@media (min-width:700px){.book{max-width:720px;width:100%;margin:0 auto}}
+.ar{position:fixed;inset:0;background:var(--paper);display:none;flex-direction:column;z-index:5;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.ar.on{display:flex}
+.ar header{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:var(--cover);color:#fff}
+.ar header h2{font-size:18px}
+.ar header button{border:0;border-radius:8px;padding:8px 14px;font:inherit;font-weight:700;background:#f6f6f4}
+.tot{display:flex;justify-content:space-around;padding:10px;background:var(--head);font-size:13px;font-weight:700;border-bottom:2px solid #666}
+.ls{flex:1;overflow:auto}
+.it{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;border-bottom:1px dotted var(--line);background:none;font:inherit;padding:12px 14px;text-align:right;color:var(--ink)}
+.it small{display:block;color:#666;font-size:12px;margin-top:3px}
+.it span:last-child{font-size:13px;text-align:left}
+.it .g{color:var(--profit)}
+.em{padding:40px 20px;text-align:center;color:#777;line-height:2}
+</style>
+</head>
+<body>
+<div class="book" id="book">
+ <div class="sheet" id="sheet">
+  <div class="frame">
+   <h1>دفتر فروش روزانه</h1>
+   <div class="meta"><span>تاریخ: <b id="dt"></b></span><span>روز: <b id="dy"></b></span></div>
+   <div class="tw"><table>
+    <colgroup><col style="width:8%"><col style="width:15%"><col style="width:22%"><col style="width:17%"><col style="width:9%"><col style="width:14%"><col style="width:15%"></colgroup>
+    <thead><tr><th>ردیف</th><th>سود</th><th>شرح</th><th>نام مشتری</th><th>تعداد</th><th>فی</th><th>جمع کل</th></tr></thead>
+    <tbody id="rows"></tbody>
+    <tfoot><tr><td class="l">جمع</td><td id="sp">۰</td><td></td><td></td><td></td><td></td><td id="st">۰</td></tr></tfoot>
+   </table></div>
+  </div>
+ </div>
+</div>
+<div class="ar" id="ar"><header><h2>بایگانی</h2><button id="cl">بستن</button></header>
+ <div class="tot"><span>جمع سود: <b id="ap">۰</b></span><span>جمع فروش: <b id="at">۰</b></span></div>
+ <div class="ls" id="ls"></div></div>
+<div class="nav">
+ <button id="nx" aria-label="روز بعد">روز بعد ‹</button>
+ <button id="td" class="t">امروز</button>
+ <button id="ab">بایگانی</button>
+ <button id="pv" aria-label="روز قبل">› روز قبل</button>
+</div>
+<script>
+const ROWS=16,KEY='daftar-forosh';
+document.documentElement.style.setProperty('--rows',ROWS);
+let db={};try{db=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}};
+const p2=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const fromIso=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c,12)};
+const fd=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{year:'numeric',month:'2-digit',day:'2-digit'});
+const fw=new Intl.DateTimeFormat('fa-IR',{weekday:'long'});
+const fa=n=>n.toLocaleString('fa-IR',{maximumFractionDigits:2});
+const num=s=>{s=String(s||'').replace(/[۰-۹]/g,d=>d.charCodeAt(0)-1776).replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[,٬،]/g,'').replace(/٫/g,'.');const n=parseFloat(s);return isNaN(n)?0:n};
+const $=id=>document.getElementById(id);
+let cur=iso(new Date());
+function render(){
+  const d=fromIso(cur);
+  $('dt').textContent=fd.format(d);$('dy').textContent=fw.format(d);
+  const day=db[cur]||(db[cur]=[]);
+  let h='';
+  for(let i=0;i<ROWS;i++){
+    const r=day[i]||['','','','','',''];
+    h+=`<tr data-i="${i}"><td class="n">${fa(i+1)}</td>
+    <td><input class="p" data-k="0" inputmode="decimal" value="${r[0]}"></td>
+    <td><input class="d" data-k="1" value="${r[1]}"></td>
+    <td><input class="d" data-k="5" value="${r[5]||''}"></td>
+    <td><input data-k="2" inputmode="decimal" value="${r[2]}"></td>
+    <td><input data-k="3" inputmode="decimal" value="${r[3]}"></td>
+    <td><input data-k="4" inputmode="decimal" value="${r[4]}"></td></tr>`;
+  }
+  $('rows').innerHTML=h;sums();
+}
+function sums(){
+  const day=db[cur]||[];let p=0,t=0;
+  day.forEach(r=>{if(r){p+=num(r[0]);t+=num(r[4])}});
+  $('sp').textContent=fa(p);$('st').textContent=fa(t);
+}
+$('rows').addEventListener('input',e=>{
+  const inp=e.target,tr=inp.closest('tr'),i=+tr.dataset.i,k=+inp.dataset.k;
+  const day=db[cur]||(db[cur]=[]);
+  const r=day[i]||(day[i]=['','','','','','']);
+  r[k]=inp.value;
+  if(k===2||k===3){
+    if(r[2]!==''&&r[3]!==''){
+      const v=Math.round(num(r[2])*num(r[3])*100)/100;
+      r[4]=String(v);tr.querySelector('[data-k="4"]').value=r[4];
+    }
+  }
+  sums();save();
+});
+const hasData=r=>r&&r.some(v=>String(v||'').trim()!=='');
+function dayTot(k){let p=0,t=0,c=0;(db[k]||[]).forEach(r=>{if(hasData(r)){c++;p+=num(r[0]);t+=num(r[4])}});return{p,t,c}}
+function openArchive(){
+  const today=iso(new Date());
+  const keys=Object.keys(db).filter(k=>k<today&&dayTot(k).c>0).sort().reverse();
+  let P=0,T=0,h='';
+  keys.forEach(k=>{
+    const d=dayTot(k);P+=d.p;T+=d.t;const dd=fromIso(k);
+    h+=`<button class="it" data-d="${k}"><span><b>${fd.format(dd)}</b><small>${fw.format(dd)} — ${fa(d.c)} ردیف</small></span><span><span class="g">سود: ${fa(d.p)}</span><small>فروش: ${fa(d.t)}</small></span></button>`;
+  });
+  $('ap').textContent=fa(P);$('at').textContent=fa(T);
+  $('ls').innerHTML=h||'<div class="em">هنوز روز بایگانی‌شده‌ای ندارید.<br>هر روز که تمام شود، صفحه‌اش اینجا ذخیره می‌شود.</div>';
+  $('ar').classList.add('on');
+}
+$('ab').onclick=openArchive;
+$('cl').onclick=()=>$('ar').classList.remove('on');
+$('ls').addEventListener('click',e=>{
+  const b=e.target.closest('.it');if(!b)return;
+  cur=b.dataset.d;render();$('ar').classList.remove('on');
+});
+let busy=false;
+function go(to,dir){
+  if(busy)return;busy=true;
+  const s=$('sheet');s.className='sheet o-'+dir;
+  setTimeout(()=>{
+    cur=to;render();
+    s.className='sheet i-'+dir;
+    setTimeout(()=>{s.className='sheet';busy=false},270);
+  },240);
+}
+function shift(n){const d=fromIso(cur);d.setDate(d.getDate()+n);return iso(d)}
+$('nx').onclick=()=>go(shift(1),'n');
+$('pv').onclick=()=>go(shift(-1),'p');
+$('td').onclick=()=>{const t=iso(new Date());if(t!==cur)go(t,t>cur?'n':'p')};
+let sx=null;
+$('book').addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+$('book').addEventListener('touchend',e=>{
+  if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;
+  if(dx>90)go(shift(1),'n');else if(dx<-90)go(shift(-1),'p');
+});
+render();
+</script>
+</body>
+</html>
